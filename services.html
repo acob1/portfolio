@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danso Jacob Mensah | Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Services specific styles */
+        #services {
+            padding: 8rem 0 6rem;
+            background-color: var(--bg-color);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: var(--bg-color);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .service-card:hover::before {
+            width: 100%;
+            opacity: 0.1;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1);
+        }
+
+        .service-content {
+            padding: 2rem;
+        }
+
+        .service-content h3 {
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .service-content ul {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .service-content ul li {
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-content ul li::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+        }
+
+        .service-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 1rem 0;
+        }
+
+        .service-cta {
+            margin-top: 1rem;
+        }
+
+        /* Pricing Section */
+        #pricing {
+            padding: 6rem 0;
+            background-color: var(--bg-alt);
+        }
+
+        .pricing-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .pricing-card {
+            background-color: var(--bg-color);
+            border-radius: 10px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .pricing-card.popular {
+            border: 2px solid var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        .pricing-card.popular:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .pricing-card.popular::before {
+            content: 'Popular';
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.5rem 30px;
+            font-size: 0.8rem;
+            transform: rotate(45deg);
+        }
+
+        .pricing-header {
+            margin-bottom: 2rem;
+        }
+
+        .pricing-header h3 {
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            margin-bottom: 0.75rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--bg-alt);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-features li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 20px;
+            font-size: 0.7rem;
+        }
+
+        .pricing-features li.inactive::before {
+            content: '\f00d';
+            background-color: #ddd;
+            color: #999;
+        }
+
+        .pricing-features li.inactive {
+            color: #999;
+        }
+
+        /* Process Section */
+        #process {
+            padding: 6rem 0;
+            background-color: var(--bg-color);
+        }
+
+        .process-steps {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .process-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .process-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .process-step::before {
+            content: '';
+            position: absolute;
+            top: 60px;
+            left: 25px;
+            width: 2px;
+            height: calc(100% - 60px);
+            background-color: var(--bg-alt);
+            z-index: 1;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-content h3 {
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+
+            .pricing-card.popular::before {
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container">
+            <nav id="navbar">
+                <a href="index.html" class="logo">Portfolio</a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>My Services</h2>
+                <p>What I can help you with</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card scroll-reveal">
+                    <div class="service-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Web Development</h3>
+                        <p>Creating responsive, accessible websites using modern HTML, CSS, and JavaScript frameworks.
+                        </p>
+                        <ul>
+                            <li>Custom website development</li>
+                            <li>Frontend frameworks (React, Vue)</li>
+                            <li>Responsive & mobile-first design</li>
+                            <li>Performance optimization</li>
+                        </ul>
+                        <div class="service-price">$80 - $150 / hour</div>
+                        <div class="service-cta">
+                            <a href="contact.html" class="btn">Get Started</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-card scroll-reveal">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>UI/UX Design</h3>
+                        <p>Designing intuitive user interfaces and seamless user experiences for web and mobile apps.
+                        </p>
+                        <ul>
+                            <li>User research & personas</li>
+                            <li>Wireframing & prototyping</li>
+                            <li>High-fidelity UI design</li>
+                            <li>User testing & feedback</li>
+                        </ul>
+                        <div class="service-price">$90 - $180 / hour</div>
+                        <div class="service-cta">
+                            <a href="contact.html" class="btn">Get Started</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-card scroll-reveal">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Responsive Design</h3>
+                        <p>Ensuring websites look and function perfectly on all devices and screen sizes.</p>
+                        <ul>
+                            <li>Mobile-first development</li>
+                            <li>Cross-browser compatibility</li>
+                            <li>Performance optimization</li>
+                            <li>Accessibility compliance</li>
+                        </ul>
+                        <div class="service-price">$75 - $140 / hour</div>
+                        <div class="service-cta">
+                            <a href="contact.html" class="btn">Get Started</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-card scroll-reveal">
+                    <div class="service-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Website Optimization</h3>
+                        <p>Improving website performance, speed, and search engine visibility.</p>
+                        <ul>
+                            <li>Speed optimization</li>
+                            <li>SEO implementation</li>
+                            <li>Code optimization</li>
+                            <li>Analytics integration</li>
+                        </ul>
+                        <div class="service-price">$70 - $130 / hour</div>
+                        <div class="service-cta">
+                            <a href="contact.html" class="btn">Get Started</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-card scroll-reveal">
+                    <div class="service-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Consultation</h3>
+                        <p>Providing expert advice on web technologies, design systems, and digital strategy.</p>
+                        <ul>
+                            <li>Technical consultation</li>
+                            <li>Design system creation</li>
+                            <li>Digital strategy planning</li>
+                            <li>Team training & workshops</li>
+                        </ul>
+                        <div class="service-price">$100 - $200 / hour</div>
+                        <div class="service-cta">
+                            <a href="contact.html" class="btn">Get Started</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-card scroll-reveal">
+                    <div class="service-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Full Project Development</h3>
+                        <p>End-to-end development of web applications from concept to launch.</p>
+                        <ul>
+                            <li>Complete project management</li>
+                            <li>Agile development process</li>
+                            <li>Regular progress updates</li>
+                            <li>Post-launch support</li>
+                        </ul>
+                        <div class="service-price">Project-based pricing</div>
+                        <div class="service-cta">
+                            <a href="contact.html" class="btn">Get Started</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pricing Plans</h2>
+                <p>Flexible options for your needs</p>
+            </div>
+            <div class="pricing-container">
+                <div class="pricing-card scroll-reveal">
+                    <div class="pricing-header">
+                        <h3>Basic</h3>
+                        <div class="price">$99<span>/month</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>5 pages website</li>
+                        <li>Responsive design</li>
+                        <li>Basic SEO setup</li>
+                        <li>1 round of revisions</li>
+                        <li class="inactive">E-commerce functionality</li>
+                        <li class="inactive">Custom illustrations</li>
+                        <li class="inactive">Ongoing support</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-outline">Get Started</a>
+                </div>
+                <div class="pricing-card popular scroll-reveal">
+                    <div class="pricing-header">
+                        <h3>Standard</h3>
+                        <div class="price">$249<span>/month</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>10 pages website</li>
+                        <li>Responsive design</li>
+                        <li>Advanced SEO setup</li>
+                        <li>3 rounds of revisions</li>
+                        <li>E-commerce functionality</li>
+                        <li class="inactive">Custom illustrations</li>
+                        <li>Ongoing support</li>
+                    </ul>
+                    <a href="contact.html" class="btn">Get Started</a>
+                </div>
+                <div class="pricing-card scroll-reveal">
+                    <div class="pricing-header">
+                        <h3>Premium</h3>
+                        <div class="price">$499<span>/month</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Unlimited pages</li>
+                        <li>Responsive design</li>
+                        <li>Advanced SEO & analytics</li>
+                        <li>Unlimited revisions</li>
+                        <li>E-commerce functionality</li>
+                        <li>Custom illustrations</li>
+                        <li>Ongoing support & updates</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-outline">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process">
+        <div class="container">
+            <div class="section-title">
+                <h2>My Process</h2>
+                <p>How I deliver exceptional results</p>
+            </div>
+            <div class="process-steps">
+                <div class="process-step scroll-reveal">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Discovery & Planning</h3>
+                        <p>We start by understanding your business goals, target audience, and project requirements.
+                            I'll ask questions to ensure I fully understand your vision and objectives.</p>
+                    </div>
+                </div>
+                <div class="process-step scroll-reveal">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Design & Prototyping</h3>
+                        <p>Based on our discussions, I'll create wireframes and design concepts. We'll iterate on these
+                            designs until we have a solution that meets your needs and exceeds your expectations.</p>
+                    </div>
+                </div>
+                <div class="process-step scroll-reveal">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Development</h3>
+                        <p>I'll bring the approved designs to life using clean, efficient code. Throughout development,
+                            I'll keep you updated on progress and incorporate your feedback.</p>
+                    </div>
+                </div>
+                <div class="process-step scroll-reveal">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Testing & Launch</h3>
+                        <p>Before launch, I thoroughly test the website across different devices and browsers. Once
+                            everything is perfect, we'll launch your new site and monitor its performance.</p>
+                    </div>
+                </div>
+                <div class="process-step scroll-reveal">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>Support & Optimization</h3>
+                        <p>After launch, I provide ongoing support and can help with updates, improvements, and
+                            optimization to ensure your website continues to perform at its best.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Portfolio</h3>
+                    <p>Creating digital experiences that are both beautiful and functional.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="https://dribbble.com/Qweku_1"><i class="fab fa-dribbble"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> jacobdanso435@gmail.com</li>
+                        <li><i class="fas fa-phone"></i> (+233) 020-245-3680/ (+233) 055-362-9763</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Accra, Ghana</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 Danso Jacob Mensah. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <script>
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.innerHTML = navLinks.classList.contains('active') ?
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+
+            // Scroll reveal animations
+            const scrollRevealElements = document.querySelectorAll('.scroll-reveal');
+            scrollRevealElements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+
+                if (elementPosition < screenPosition) {
+                    element.classList.add('active');
+                }
+            });
+        });
+
+        // Theme Toggle
+        const themeToggle = document.querySelector('.theme-toggle');
+        const themeIcon = themeToggle.querySelector('i');
+
+        // Check for saved theme preference
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+
+            // Save theme preference
+            if (document.body.classList.contains('dark-mode')) {
+                localStorage.setItem('theme', 'dark');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                localStorage.setItem('theme', 'light');
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+        });
+
+        // Initialize scroll reveal on load
+        window.addEventListener('load', () => {
+            const scrollRevealElements = document.querySelectorAll('.scroll-reveal');
+            scrollRevealElements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+
+                if (elementPosition < screenPosition) {
+                    element.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
